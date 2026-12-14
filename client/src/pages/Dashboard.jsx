@@ -9,6 +9,7 @@ export default function Dashboard() {
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [search, setSearch] = useState("");
+  const [aiLoading, setAiLoading] = useState(null);
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
@@ -55,6 +56,17 @@ export default function Dashboard() {
     loadNotes();
   };
 
+  const askAI = async (id) => {
+    setAiLoading(id);
+    try {
+      await api.post(`/notes/${id}/ai`);
+      await loadNotes();
+    } catch (err) {
+      alert(err.response?.data?.message || "AI failed");
+    }
+    setAiLoading(null);
+  };
+
   const filtered = notes.filter((n) =>
     (n.title + n.content + n.tags.join(" ")).toLowerCase().includes(search.toLowerCase())
   );
@@ -91,10 +103,14 @@ export default function Dashboard() {
           <div className="card note" key={n._id}>
             <h3>{n.title}</h3>
             <p>{n.content}</p>
+            {n.summary && <p className="summary">✨ {n.summary}</p>}
             <div className="tags">
               {n.tags.map((t) => <span key={t} className="tag">#{t}</span>)}
             </div>
             <div className="row">
+              <button onClick={() => askAI(n._id)} disabled={aiLoading === n._id}>
+                {aiLoading === n._id ? "Thinking..." : "✨ AI"}
+              </button>
               <button className="ghost" onClick={() => startEdit(n)}>Edit</button>
               <button className="danger" onClick={() => remove(n._id)}>Delete</button>
             </div>

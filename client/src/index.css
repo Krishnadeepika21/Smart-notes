@@ -18,3 +18,4 @@ button.danger { background: #ef4444; }
 .tag { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
 .muted { color: #7a8194; }
 .error { color: #dc2626; margin: 0; }
+.summary { background: #f5f3ff; border-left: 3px solid #4f46e5; padding: 8px 10px; border-radius: 6px; font-size: 14px; }
