@@ -19,7 +19,6 @@ button.danger { background: #ef4444; }
 .muted { color: #7a8194; }
 .error { color: #dc2626; margin: 0; }
 .summary { background: #f5f3ff; border-left: 3px solid #4f46e5; padding: 8px 10px; border-radius: 6px; font-size: 14px; }
-/* ===== Animated login page ===== */
 .login-page {
   position: relative;
   min-height: 100vh;
@@ -28,7 +27,7 @@ button.danger { background: #ef4444; }
   place-items: center;
   padding: 24px;
   color: #fff;
-  background: linear-gradient(-45deg, #fafafa, #000000, #16003c, #7f0059);
+  background: linear-gradient(-45deg, #464444, #000000, #16003c, #7f0059);
   background-size: 400% 400%;
   animation: gradientMove 15s ease infinite;
 }
